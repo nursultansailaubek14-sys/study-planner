@@ -1,0 +1,17 @@
+# Starts only PostgreSQL with a persistent named volume.
+# Credentials come from the (git-ignored) .env file.
+services:
+  db:
+    image: postgres:16
+    container_name: study-planner-db
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - study_planner_data:/var/lib/postgresql/data
+
+volumes:
+  study_planner_data:
